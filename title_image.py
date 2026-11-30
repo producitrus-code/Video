@@ -58,11 +58,14 @@ def main():
                     help="card: cream box; light: cream text + dark shadow; dark: brown text + soft glow")
     ap.add_argument("--center-y", type=int, default=300, help="vertical center of the text block (no-box styles)")
     ap.add_argument("--size", type=int, default=104)
+    ap.add_argument("--accent", help="override accent color (hex), e.g. a deeper terracotta on light backgrounds")
     a = ap.parse_args()
 
     src = Image.open(a.image).convert("RGBA")
     img = src.resize((W, round(src.height * W / src.width)), Image.LANCZOS)
     pal = {k: hex_rgb(v) for k, v in PALETTE.items()}
+    if a.accent:
+        pal["terracotta"] = pal["light_accent"] = hex_rgb(a.accent)
     if a.style == "card":
         card = build_card({"label": a.label, "title": a.title, "hero": True}, pal)
         img.alpha_composite(card.img, (card.x, a.top - 40))
