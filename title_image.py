@@ -19,8 +19,9 @@ PALETTE = {"brown": "#4E2C22", "terracotta": "#C8665E", "cream": "#F4EFE9",
            "light": "#FBF7F2", "light_accent": "#F2A69C"}
 
 
-def text_layer(title: str, pal: dict, size: int, center_y: int, light: bool) -> Image.Image:
-    """Centered title without a box: heavy sans + serif accent, for use with a soft shadow."""
+def text_layer(title: str, pal: dict, size: int, center_y: int, light: bool, only: str | None = None) -> Image.Image:
+    """Centered title without a box: heavy sans + serif accent, for use with a soft shadow.
+    only="plain"/"accent" draws just that part (same layout), so each can get its own halo."""
     plain = Style(sans(size), pal["light" if light else "brown"], -0.055)
     accent = Style(serif(int(size * 1.2)), pal["light_accent" if light else "terracotta"], -0.01)
     space, line_h = size * 0.22, size * 1.0
@@ -32,7 +33,9 @@ def text_layer(title: str, pal: dict, size: int, center_y: int, light: bool) -> 
         lw = sum(tk.width for tk in line) + space * (len(line) - 1)
         x = (W - lw) / 2
         for tk in line:
-            draw_tracked(d, (x, y), tk.text, tk.style)
+            is_accent = tk.style is accent
+            if only is None or (only == "accent") == is_accent:
+                draw_tracked(d, (x, y), tk.text, tk.style)
             x += tk.width + space
         y += line_h
     return layer
@@ -58,6 +61,7 @@ def main():
                     help="card: cream box; light: cream text + dark shadow; dark: brown text + soft glow")
     ap.add_argument("--center-y", type=int, default=300, help="vertical center of the text block (no-box styles)")
     ap.add_argument("--size", type=int, default=104)
+    ap.add_argument("--accent-shadow", action="store_true", help="dark shadow on the accent words only")
     ap.add_argument("--accent", help="override accent color (hex), e.g. a deeper terracotta on light backgrounds")
     a = ap.parse_args()
 
@@ -70,12 +74,24 @@ def main():
         card = build_card({"label": a.label, "title": a.title, "hero": True}, pal)
         img.alpha_composite(card.img, (card.x, a.top - 40))
     else:
-        layer = text_layer(a.title, pal, a.size, a.center_y, light=a.style == "light")
-        canvas = Image.new("RGBA", img.size, (0, 0, 0, 0))
-        canvas.alpha_composite(layer.crop((0, 0, W, min(layer.height, img.height))))
-        halo = _soft_shadow(canvas) if a.style == "light" else light_glow(canvas)
-        img.alpha_composite(halo, (0, 4) if a.style == "light" else (0, 0))
-        img.alpha_composite(canvas)
+        def place(layer: Image.Image) -> Image.Image:
+            canvas = Image.new("RGBA", img.size, (0, 0, 0, 0))
+            canvas.alpha_composite(layer.crop((0, 0, W, min(layer.height, img.height))))
+            return canvas
+
+        light = a.style == "light"
+        if a.accent_shadow:  # accent gets a dark shadow (e.g. white accent on a light background)
+            plain = place(text_layer(a.title, pal, a.size, a.center_y, light, only="plain"))
+            acc = place(text_layer(a.title, pal, a.size, a.center_y, light, only="accent"))
+            img.alpha_composite(_soft_shadow(plain) if light else light_glow(plain), (0, 4) if light else (0, 0))
+            img.alpha_composite(_soft_shadow(acc), (0, 4))
+            img.alpha_composite(plain)
+            img.alpha_composite(acc)
+        else:
+            canvas = place(text_layer(a.title, pal, a.size, a.center_y, light))
+            halo = _soft_shadow(canvas) if light else light_glow(canvas)
+            img.alpha_composite(halo, (0, 4) if light else (0, 0))
+            img.alpha_composite(canvas)
     out = ROOT / a.out
     out.parent.mkdir(parents=True, exist_ok=True)
     img.convert("RGB").save(out, quality=95)
