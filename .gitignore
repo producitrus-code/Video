@@ -5,3 +5,5 @@ source/**/*.mov
 output/
 source/**/*.cut.mp4
 source/acervo/
+source/**/base.mp4
+source/v5/broll/

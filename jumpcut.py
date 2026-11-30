@@ -35,8 +35,14 @@ def detect_scene_cuts(video: str, threshold: float) -> list[float]:
 
 def scene_shots(cuts: list[float], duration: float) -> list[list[float]]:
     """Keep every frame; only the existing scene cuts become shot boundaries (framing changes there)."""
-    b = [0.0] + sorted(cuts) + [duration]
-    return [[s, e] for s, e in zip(b, b[1:]) if e - s > 0.04]
+    shots: list[list[float]] = []
+    for c in sorted(cuts) + [duration]:
+        start = shots[-1][1] if shots else 0.0
+        if shots and c - start < 0.5:
+            shots[-1][1] = c  # flash/transition frames: fold into the previous shot, never drop time
+        elif c > start:
+            shots.append([start, c])
+    return shots
 
 
 def takes(transcript: list[dict], silences, duration: float, keep: float, min_take: float):

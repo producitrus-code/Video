@@ -1,5 +1,5 @@
 {
-  "video": "source/v5/video.mov",
+  "video": "source/v5/base.mp4",
   "transcript": "source/v5/transcript.json",
   "output": "output/TENDENCIAS.mp4",
   "palette": {
