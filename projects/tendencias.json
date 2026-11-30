@@ -1,0 +1,58 @@
+{
+  "video": "source/v5/video.mov",
+  "transcript": "source/v5/transcript.json",
+  "output": "output/TENDENCIAS.mp4",
+  "palette": {
+    "brown": "#4E2C22",
+    "terracotta": "#C8665E",
+    "cream": "#F4EFE9",
+    "pill": "#F7F2EC",
+    "caption": "#FBF7F2",
+    "caption_accent": "#F2A69C"
+  },
+  "caption_top": 1290,
+  "caption_fixed": true,
+  "max_chars": 18,
+  "cards": [
+    {
+      "start": 0.0,
+      "end": 5.86,
+      "label": "novidades que vi nos eventos",
+      "title": "5 tendências de casamento que estão *bombando*",
+      "hero": true
+    }
+  ],
+  "brolls": [],
+  "corrections": {},
+  "keywords": [
+    "casamento",
+    "tendência",
+    "novidades",
+    "lustres",
+    "decoração",
+    "cenários",
+    "maravilhosos",
+    "principal",
+    "bonita",
+    "alta",
+    "olfativos",
+    "fragrâncias",
+    "lembrança",
+    "única",
+    "colares",
+    "pingente",
+    "personalizado",
+    "inesquecível",
+    "jornal",
+    "noivos",
+    "cronograma",
+    "recordação",
+    "drinks",
+    "vespa",
+    "chopeira",
+    "itália",
+    "comentários",
+    "seguir",
+    "tchau"
+  ]
+}
