@@ -232,6 +232,23 @@ def _cover(src: Image.Image, w: int, h: int, fx: float, fy: float) -> Image.Imag
     return im.crop((x0, y0, x0 + w, y0 + h))
 
 
+WIPE_HALF = 0.22  # seconds before/after the cut
+
+
+def _draw_wipe(fr: Image.Image, p: float, color) -> None:
+    """Slanted color band sweeping left->right; fully covers the frame at p=0.5 to hide the cut.
+    A lighter leading edge gives it a glossy, splash-like feel."""
+    e = p * p * (3 - 2 * p)  # smoothstep
+    band, skew = 1.8 * W, 0.3 * W
+    x0 = -2.2 * W + 3.4 * W * e
+    d = ImageDraw.Draw(fr)
+    d.polygon([(x0 + skew, 0), (x0 + band + skew, 0), (x0 + band, H), (x0, H)], fill=(*color, 255))
+    edge = 0.06 * W
+    light = tuple(min(255, c + 70) for c in color)
+    d.polygon([(x0 + band + skew - edge, 0), (x0 + band + skew, 0), (x0 + band, H), (x0 + band - edge, H)],
+              fill=(*light, 255))
+
+
 # ---------- captions ----------
 @dataclass
 class Word:
@@ -379,6 +396,8 @@ class Timeline:
         self.photos = [(p, build_photo(p, pal)) for p in cfg.get("photos", [])]
         self.brolls = [Broll(b) for b in cfg.get("brolls", [])]
         self.broll_caption_top = cfg.get("broll_caption_top", 1500)
+        self.wipes = sorted(cfg.get("transitions", []))
+        self.wipe_color = hex_rgb(cfg.get("transition_color", "#4FBFBF"))
         self.chunks = build_chunks(cfg)
         self.caption_top = cfg.get("caption_top", CARD_TOP)
         self.caption_fixed = cfg.get("caption_fixed", False)  # True: captions never move to follow cards
@@ -407,6 +426,9 @@ class Timeline:
             if b.spec["start"] <= t < b.spec["end"]:
                 fr = b.frame(t)
                 break
+        for tc in self.wipes:
+            if abs(t - tc) < WIPE_HALF:
+                _draw_wipe(fr, (t - tc + WIPE_HALF) / (2 * WIPE_HALF), self.wipe_color)
         act = self._active_card(t)
         if act and any(b.spec["start"] <= t < b.spec["end"] for b in self.brolls):
             act = None  # cutaways stay unobstructed (faces in photos, text in ads)
