@@ -1,7 +1,9 @@
 [
  {"t":4.53,"end":7.30,"file":"source/v6/pantone/pantone2.jpg"},
  {"t":9.73,"end":12.50,"file":"source/v6/pantone/pantone5.jpg"},
- {"t":25.47,"end":28.10,"file":"source/v6/pantone/pantone4.jpg"},
- {"t":31.63,"end":34.60,"file":"source/v6/pantone/pantone3.jpg"},
+ {"t":16.13,"end":22.90,"file":"source/v6/extra_img/2.jpg","fy":0.25},
+ {"t":25.47,"end":31.63,"file":"source/v6/extra_img/1.jpg"},
+ {"t":31.63,"end":33.74,"file":"source/v6/pantone/pantone3.jpg"},
+ {"t":33.74,"end":39.60,"file":"source/v6/extra_img/3.jpg"},
  {"t":42.43,"end":45.70,"file":"source/v6/pantone/pantone1.jpg","fx":0.6}
 ]
