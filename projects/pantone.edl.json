@@ -1,9 +1,11 @@
 [
- {"t":4.53,"end":7.30,"file":"source/v6/pantone/pantone2.jpg"},
- {"t":9.73,"end":12.50,"file":"source/v6/pantone/pantone5.jpg"},
+ {"t":4.53,"end":7.00,"file":"source/v6/extra_img/6.jpg"},
+ {"t":7.00,"end":9.73,"file":"source/v6/extra_img/4.jpg","fx":0.4},
+ {"t":9.73,"end":12.50,"file":"source/v6/extra_img/5.jpg","fx":0.45},
  {"t":16.13,"end":22.90,"file":"source/v6/extra_img/2.jpg","fy":0.25},
  {"t":25.47,"end":31.63,"file":"source/v6/extra_img/1.jpg"},
  {"t":31.63,"end":33.74,"file":"source/v6/pantone/pantone3.jpg"},
  {"t":33.74,"end":39.60,"file":"source/v6/extra_img/3.jpg"},
+ {"t":39.60,"end":42.43,"file":"source/v6/extra_img/7.jpg","fx":0.35},
  {"t":42.43,"end":45.70,"file":"source/v6/pantone/pantone1.jpg","fx":0.6}
 ]
