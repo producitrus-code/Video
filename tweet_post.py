@@ -90,7 +90,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--image", required=True)
     ap.add_argument("--box", required=True, help="tweet card crop x0,y0,x1,y1 in the source image")
-    ap.add_argument("--title", required=True, help="wrap accent words in *asterisks*")
+    ap.add_argument("--title", default="", help="wrap accent words in *asterisks*")
     ap.add_argument("--label", default="")
     ap.add_argument("--cta", default="")
     ap.add_argument("--brand", default="Noiva em Curso")
@@ -101,13 +101,14 @@ def main():
     d = ImageDraw.Draw(img)
 
     card = rounded_card(a.image, tuple(int(v) for v in a.box.split(",")), 940, 34)
-    n_lines = a.title.count("|") + 1
-    block = 52 + 40 + n_lines * 94 + 70 + card.height + (130 if a.cta else 0)
-    top = max(90, (PH - 90 - block) // 2)
+    n_lines = a.title.count("|") + 1 if a.title else 0
+    head = (92 if a.label else 0) + (n_lines * 94 + 70 if a.title else 0)
+    block = head + card.height + (130 if a.cta else 0)
+    top = max(90, (PH - block) // 2)
     if a.label:
         pill(img, a.label, top + 26)
-    bottom = headline(d, a.title, 92, top + 92, PW - 2 * 90)
-    cx, cy = (PW - card.width) // 2, int(bottom + 70)
+    bottom = headline(d, a.title, 92, top + (92 if a.label else 0), PW - 2 * 90) + 70 if a.title else top
+    cx, cy = (PW - card.width) // 2, int(bottom)
     sh = drop_shadow(card)
     img.alpha_composite(sh, (cx - 80, cy - 80 + 14))
     img.alpha_composite(card, (cx, cy))
