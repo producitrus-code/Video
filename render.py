@@ -159,6 +159,30 @@ def build_card(card: dict, pal: dict) -> Layer:
     return Layer(im, MARGIN_X - pad, CARD_TOP - pad)
 
 
+def build_boxless_title(card: dict, pal: dict) -> Layer:
+    """Title without a box: centered heavy sans + serif accent in caption colors, with a soft dark shadow."""
+    size = card.get("size", 104)
+    plain = Style(sans(size), pal.get("caption", pal["cream"]), -0.055)
+    accent = Style(serif(int(size * 1.2)), pal.get("caption_accent", pal["terracotta"]), -0.01)
+    space, line_h = size * 0.22, size * 1.0
+    lines = wrap(tokenize_rich(card["title"], plain, accent), W - 2 * MARGIN_X, space)
+    h = int(line_h * len(lines) + size * 0.6)
+    txt = Image.new("RGBA", (W, h + 80), (0, 0, 0, 0))
+    d = ImageDraw.Draw(txt)
+    y = 40 + size * 0.85
+    for line in lines:
+        lw = sum(tk.width for tk in line) + space * (len(line) - 1)
+        x = (W - lw) / 2
+        for tk in line:
+            draw_tracked(d, (x, y), tk.text, tk.style)
+            x += tk.width + space
+        y += line_h
+    out = _soft_shadow(txt)
+    out = Image.alpha_composite(Image.new("RGBA", txt.size, (0, 0, 0, 0)), out)
+    out.alpha_composite(txt, (0, -4))
+    return Layer(out, 0, CARD_TOP - 40)
+
+
 def build_pill(text: str, pal: dict) -> Layer:
     st = Style(sans(44, 700), pal["brown"], -0.02)
     tw = text_width(text, st)
@@ -393,7 +417,7 @@ class Timeline:
 
     def __init__(self, cfg: dict):
         pal = {k: hex_rgb(v) for k, v in cfg["palette"].items()}
-        self.cards = [(c, build_card(c, pal)) for c in cfg["cards"]]
+        self.cards = [(c, build_boxless_title(c, pal) if c.get("boxless") else build_card(c, pal)) for c in cfg["cards"]]
         self.pills = {i: build_pill(c["cta"], pal) for i, (c, _) in enumerate(self.cards) if c.get("cta")}
         self.photos = [(p, build_photo(p, pal)) for p in cfg.get("photos", [])]
         self.brolls = [Broll(b) for b in cfg.get("brolls", [])]
