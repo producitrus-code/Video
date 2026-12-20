@@ -1,0 +1,43 @@
+{
+  "video": "source/v8/video.mp4",
+  "transcript": "source/v8/transcript.json",
+  "output": "output/BIO_FORNECEDORES.mp4",
+  "palette": {
+    "brown": "#4E2C22",
+    "terracotta": "#C8665E",
+    "cream": "#F4EFE9",
+    "pill": "#F7F2EC",
+    "caption": "#FFFFFF",
+    "caption_accent": "#FFFFFF"
+  },
+  "caption_top": 1290,
+  "caption_fixed": true,
+  "max_chars": 18,
+  "cards": [],
+  "brolls": [],
+  "corrections": {
+    "6.06": "bio",
+    "32.14": "bio",
+    "35.98": "atende"
+  },
+  "keywords": [
+    "noiva",
+    "desabafo",
+    "fornecedores",
+    "instagram",
+    "bio",
+    "adivinhar",
+    "fotógrafo",
+    "mundo",
+    "paris",
+    "guaratinguetá",
+    "janeiro",
+    "saber",
+    "custa",
+    "região",
+    "patrocínio",
+    "facebook",
+    "errado",
+    "tempo"
+  ]
+}
