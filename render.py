@@ -320,7 +320,9 @@ def build_chunks(cfg: dict) -> list[Chunk]:
 class CaptionRenderer:
     SIZE = 80
 
-    def __init__(self, pal: dict, top_of: callable):
+    def __init__(self, pal: dict, top_of: callable, size: int | None = None):
+        if size:
+            self.SIZE = size
         self.plain = Style(sans(self.SIZE), pal["caption"], -0.045)
         self.accent = Style(serif(int(self.SIZE * 1.22)), pal["caption_accent"], -0.005)
         self.pal = pal
@@ -401,7 +403,7 @@ class Timeline:
         self.chunks = build_chunks(cfg)
         self.caption_top = cfg.get("caption_top", CARD_TOP)
         self.caption_fixed = cfg.get("caption_fixed", False)  # True: captions never move to follow cards
-        self.captions = CaptionRenderer(pal, self._caption_top)
+        self.captions = CaptionRenderer(pal, self._caption_top, cfg.get("caption_size"))
 
     def _active_card(self, t: float):
         for i, (c, layer) in enumerate(self.cards):

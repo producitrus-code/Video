@@ -12,8 +12,16 @@
   },
   "caption_top": 1290,
   "caption_fixed": true,
-  "max_chars": 18,
-  "cards": [],
+  "max_chars": 20,
+  "cards": [
+    {
+      "start": 0.0,
+      "end": 3.1,
+      "label": "",
+      "title": "desabafo de *noiva*",
+      "hero": true
+    }
+  ],
   "brolls": [],
   "corrections": {
     "6.06": "bio",
@@ -39,5 +47,6 @@
     "facebook",
     "errado",
     "tempo"
-  ]
+  ],
+  "caption_size": 64
 }
